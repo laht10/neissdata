@@ -1,0 +1,68 @@
+{
+  "index": "minilm",
+  "backend": "st",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dim": 384,
+  "n": 198188,
+  "embed_seconds": 181,
+  "random_pair_mean": 0.3516,
+  "random_pair_std": 0.1426,
+  "floor": 0.5989,
+  "delta": 0.1426,
+  "calibration": {
+    "off_topic_best_match_max": 0.5939,
+    "on_topic_best_match_min": 0.762,
+    "on_topic_passing_floor": "12/12",
+    "target_cohort_precision": 0.85,
+    "grid": [
+      {
+        "delta": 0.0713,
+        "delta_in_std": 0.5,
+        "mean_cohort_precision": 0.99,
+        "median_cohort_size": 9
+      },
+      {
+        "delta": 0.107,
+        "delta_in_std": 0.75,
+        "mean_cohort_precision": 0.955,
+        "median_cohort_size": 24
+      },
+      {
+        "delta": 0.1426,
+        "delta_in_std": 1.0,
+        "mean_cohort_precision": 0.928,
+        "median_cohort_size": 79
+      },
+      {
+        "delta": 0.2139,
+        "delta_in_std": 1.5,
+        "mean_cohort_precision": 0.811,
+        "median_cohort_size": 392
+      },
+      {
+        "delta": 0.2852,
+        "delta_in_std": 2.0,
+        "mean_cohort_precision": 0.59,
+        "median_cohort_size": 1737
+      },
+      {
+        "delta": 0.3565,
+        "delta_in_std": 2.5,
+        "mean_cohort_precision": 0.379,
+        "median_cohort_size": 7376
+      },
+      {
+        "delta": 0.4278,
+        "delta_in_std": 3.0,
+        "mean_cohort_precision": 0.217,
+        "median_cohort_size": 26965
+      },
+      {
+        "delta": 0.5704,
+        "delta_in_std": 4.0,
+        "mean_cohort_precision": 0.075,
+        "median_cohort_size": 113355
+      }
+    ]
+  }
+}

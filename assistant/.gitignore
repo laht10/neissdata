@@ -1,0 +1,3 @@
+artifacts/lsa.joblib
+__pycache__/
+.env

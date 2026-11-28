@@ -1,0 +1,68 @@
+{
+  "index": "gte-small",
+  "backend": "st",
+  "model": "thenlper/gte-small",
+  "dim": 384,
+  "n": 198188,
+  "embed_seconds": 225,
+  "random_pair_mean": 0.8276,
+  "random_pair_std": 0.0373,
+  "floor": 0.8913,
+  "delta": 0.0559,
+  "calibration": {
+    "off_topic_best_match_max": 0.8863,
+    "on_topic_best_match_min": 0.9326,
+    "on_topic_passing_floor": "12/12",
+    "target_cohort_precision": 0.85,
+    "grid": [
+      {
+        "delta": 0.0186,
+        "delta_in_std": 0.5,
+        "mean_cohort_precision": 0.988,
+        "median_cohort_size": 11
+      },
+      {
+        "delta": 0.028,
+        "delta_in_std": 0.75,
+        "mean_cohort_precision": 0.978,
+        "median_cohort_size": 34
+      },
+      {
+        "delta": 0.0373,
+        "delta_in_std": 1.0,
+        "mean_cohort_precision": 0.955,
+        "median_cohort_size": 77
+      },
+      {
+        "delta": 0.0559,
+        "delta_in_std": 1.5,
+        "mean_cohort_precision": 0.877,
+        "median_cohort_size": 310
+      },
+      {
+        "delta": 0.0746,
+        "delta_in_std": 2.0,
+        "mean_cohort_precision": 0.772,
+        "median_cohort_size": 1191
+      },
+      {
+        "delta": 0.0932,
+        "delta_in_std": 2.5,
+        "mean_cohort_precision": 0.572,
+        "median_cohort_size": 2615
+      },
+      {
+        "delta": 0.1119,
+        "delta_in_std": 3.0,
+        "mean_cohort_precision": 0.338,
+        "median_cohort_size": 7902
+      },
+      {
+        "delta": 0.1492,
+        "delta_in_std": 4.0,
+        "mean_cohort_precision": 0.119,
+        "median_cohort_size": 69362
+      }
+    ]
+  }
+}

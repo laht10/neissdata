@@ -1,0 +1,69 @@
+{
+  "index": "bge-small",
+  "backend": "st",
+  "model": "BAAI/bge-small-en-v1.5",
+  "dim": 384,
+  "n": 198188,
+  "embed_seconds": 307,
+  "random_pair_mean": 0.6041,
+  "random_pair_std": 0.0841,
+  "floor": 0.7996,
+  "delta": 0.1261,
+  "calibration": {
+    "off_topic_best_match_max": 0.7946,
+    "on_topic_best_match_min": 0.839,
+    "on_topic_passing_floor": "12/12",
+    "target_cohort_precision": 0.85,
+    "grid": [
+      {
+        "delta": 0.042,
+        "delta_in_std": 0.5,
+        "mean_cohort_precision": 0.993,
+        "median_cohort_size": 12
+      },
+      {
+        "delta": 0.0631,
+        "delta_in_std": 0.75,
+        "mean_cohort_precision": 0.977,
+        "median_cohort_size": 28
+      },
+      {
+        "delta": 0.0841,
+        "delta_in_std": 1.0,
+        "mean_cohort_precision": 0.922,
+        "median_cohort_size": 72
+      },
+      {
+        "delta": 0.1261,
+        "delta_in_std": 1.5,
+        "mean_cohort_precision": 0.853,
+        "median_cohort_size": 323
+      },
+      {
+        "delta": 0.1682,
+        "delta_in_std": 2.0,
+        "mean_cohort_precision": 0.723,
+        "median_cohort_size": 1233
+      },
+      {
+        "delta": 0.2102,
+        "delta_in_std": 2.5,
+        "mean_cohort_precision": 0.525,
+        "median_cohort_size": 2931
+      },
+      {
+        "delta": 0.2523,
+        "delta_in_std": 3.0,
+        "mean_cohort_precision": 0.291,
+        "median_cohort_size": 11379
+      },
+      {
+        "delta": 0.3364,
+        "delta_in_std": 4.0,
+        "mean_cohort_precision": 0.111,
+        "median_cohort_size": 69317
+      }
+    ]
+  },
+  "z_min": 2.0
+}
