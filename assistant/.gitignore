@@ -1,3 +1,5 @@
 artifacts/lsa.joblib
 __pycache__/
 .env
+.spend.json
+.DS_Store
