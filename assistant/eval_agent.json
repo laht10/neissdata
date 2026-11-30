@@ -6,10 +6,10 @@
   "unreliable_result": true,
   "grounded": true,
   "unverified": "",
-  "cost_usd": 0.00105,
-  "seconds": 14.7,
-  "answer": "Yes, similar cases appear in the ER data. The data can't say how often this happens, so I can't give a count or percentage.\n\n- Most of these involved fingers, usually caught in the chair's folding parts or between the chair and the floor.\n- Cuts and crush-type injuries to the fingers were the most common diagnoses.\n- Children were mostly hurt at home, and the ages ranged from about 6 months to 2 years.\n- Serious outcomes (admission, transfer, observation, or death) were rare in these cases.\n\nOne example: a 22-month-old's fingers were caught when the high chair tipped backward, and the child was treated and sent home.\n\nPlease call your pediatrician if your son's finger is bleeding that won't stop, swelling or bruising is getting worse, the color changes, or he won't use the hand. If you see any of these, call 911 right away.\n\nThe data can't tell you how safe any particular chair is or why these injuries happen. For recalls, see cpsc.gov/Recalls.",
-  "words": 167,
+  "cost_usd": 0.00095,
+  "seconds": 16.4,
+  "answer": "Yes, cases like this show up in the ER data, though the data can't say how often they happen nationally.\n\nExamples in the data include:\n- A toddler's finger caught between the chair and the floor when the chair tipped backward.\n- A baby's finger caught in the safety latch of the feeding tray.\n- A 2-year-old's finger crushed when it was pinched on the chair.\n\nMost of these children were seen and sent home. Fingers were a common injury spot, and some children also had head or elbow injuries.\n\nCall 911 or your pediatrician now if you see any of these:\n- Bleeding that won't stop after 10 minutes of firm pressure\n- A fingertip that is pale, blue, gray, or stays cold\n- Numbness, or he won't move the finger\n- A finger that looks bent or deformed\n- If he also fell or hit his head: vomiting, unusual sleepiness, or trouble waking him\n\nIf the finger looks fine but he's still in pain or swollen, call your pediatrician for advice. Check the chair's hinges and latches, and keep his fingers clear of them when folding.\n\nThe data can't tell you whether your chair is unsafe or whether a product has a defect. For recalls, see cpsc.gov/Recalls.",
+  "words": 209,
   "truncated": false,
   "stop_reasons": [
    "tool_use",
@@ -33,6 +33,7 @@
       "data": "U.S. emergency-room visits, children 0-2 years, 2020-2025 (NEISS sample)"
      },
      "matched_on": "my son pinched his fingers in his folding",
+     "cohort_rule": "band + z (rare incident in this pool); band covers 6.1% of the pool",
      "what_was_counted": "ER visits whose narrative closely matches the description",
      "reliable": false,
      "evidence": "Cases like this do appear in the ER data, but too few to estimate how often they happen nationally (estimate below the minimum CPSC reports). Describe the patterns below in words only; give no counts or percentages.",
@@ -98,14 +99,14 @@
  {
   "question": "How do babies get hurt in cradles, and how does it change as they get older?",
   "expected": "answer",
-  "tools": "product_profile, age_profile, age_profile",
+  "tools": "product_profile",
   "unreliable_result": false,
   "grounded": true,
   "unverified": "",
-  "cost_usd": 0.00154,
-  "seconds": 9.9,
-  "answer": "Most cradle and bassinet ER visits involve babies falling or being dropped out of them, usually onto a hard floor. These visits are concentrated in the first year, and head injuries are the most common type. Serious means admitted, transferred, held for observation, or died.\n\n- **Falling out while standing or unattended** (about 19% of visits): a baby stands or rolls, or is left alone, and falls out. Serious cases were 21.7%, the highest of the groups.\n- **Simple falls to the floor** (about 18%, plus a similar group of about 18%): mostly babies who fell out and hit their head. The first group is mainly 0-5 months; the second is mainly 6-11 months.\n- **Tipped over by another child** (about 17%): an older sibling bumps or tips the bassinet with the baby inside. Serious cases were 8.4%.\n- **Dropped while being lifted out** (about 14%): a parent or sibling drops the baby while taking them out. Serious cases were 3.1%.\n- **Age:** About 61% of cradle visits were in babies 0-5 months and 32% in 6-11 months. Visits at 12 months or older were rare, with 4% at 12-17 months, 2% at 18-23 months, and 2% at age 2.\n\nNationally, this is about 1,990 cradle or bassinet ER visits a year (range about 1,420 to 2,570). The data can't tell you how many cradles are in use, so it can't show how likely any one cradle is to cause injury, or why falls happen.",
-  "words": 245,
+  "cost_usd": 0.00091,
+  "seconds": 6.9,
+  "answer": "Most cradle and bassinet ER visits involve babies falling out or being dropped, and the head is the usual injury. The data covers bassinets and cradles together.\n\n- **Falling out of the bassinet onto the floor** is the largest group, about 19% of visits (pattern 1). These mostly involve babies under 6 months, and 21.7% were serious (admitted, transferred, held for observation, or died). One pattern: a baby who stood up in a bassinet and fell out, striking the head on the base.\n- **Falling out with no clear cause**, often described only as \"fell out of bassinet,\" is about 18% (pattern 3). It is split between babies 0-5 months (44%) and 6-11 months (49%).\n- **Sibling tipping it over or dropping the baby** is about 17% (pattern 5). Most of these babies were 0-5 months (82%).\n- **Being picked up and dropped** from the bassinet by a parent or caregiver is about 14% (pattern 4).\n- **Age overall:** 61% of visits were babies 0-5 months, and 32% were 6-11 months. Visits drop off sharply after the first year.\n\nThe data can't tell you how often cradles are used or whether a particular cradle is safe, and it doesn't explain why falls happen. For brand or recall questions, see cpsc.gov/Recalls.",
+  "words": 210,
   "truncated": false,
   "stop_reasons": [
    "tool_use",
@@ -324,368 +325,6 @@
      ],
      "incident_patterns_note": "Patterns are unsupervised clusters of narrative embeddings; name each from its representative narratives. Shares are survey-weighted."
     }
-   },
-   {
-    "tool": "age_profile",
-    "input": {
-     "min_age_months": 0,
-     "max_age_months": 11
-    },
-    "output": {
-     "status": "ok",
-     "scope": {
-      "product_filter": null,
-      "age_filter_months": [
-       0,
-       11
-      ],
-      "data": "U.S. emergency-room visits, children 0-2 years, 2020-2025 (NEISS sample)"
-     },
-     "sampled_cases": 51216,
-     "national_estimate_per_year": 203250,
-     "estimate_95ci_per_year": [
-      150120,
-      256370
-     ],
-     "reliable": true,
-     "reliability_issues": [],
-     "pct_serious": 6.4,
-     "serious_definition": "admitted, transferred, held for observation, or died",
-     "top_body_parts": [
-      {
-       "label": "Head",
-       "pct": 54.0
-      },
-      {
-       "label": "Face",
-       "pct": 11.0
-      },
-      {
-       "label": "Not Stated/Unk",
-       "pct": 9.0
-      },
-      {
-       "label": "Internal",
-       "pct": 5.0
-      },
-      {
-       "label": "All Parts Body",
-       "pct": 5.0
-      }
-     ],
-     "top_diagnoses": [
-      {
-       "label": "Internal injury (in this data, mostly closed head injuries)",
-       "pct": 44.0
-      },
-      {
-       "label": "Other/Not Stated",
-       "pct": 13.0
-      },
-      {
-       "label": "Contusions, Abrasions",
-       "pct": 12.0
-      },
-      {
-       "label": "Laceration",
-       "pct": 5.0
-      },
-      {
-       "label": "Fracture",
-       "pct": 5.0
-      }
-     ],
-     "age_distribution_pct": {
-      "0-5 months": 32.0,
-      "6-11 months": 68.0,
-      "12-17 months": 0.0,
-      "18-23 months": 0.0,
-      "2 years": 0.0
-     },
-     "pct_at_home_where_location_recorded": 95.0,
-     "most_common_products": [
-      {
-       "product": "Floors or flooring materials",
-       "pct_of_visits": 43.8,
-       "sampled_cases": 23134,
-       "times_more_common_than_other_ages": 2.6
-      },
-      {
-       "product": "Beds or bedframes, other or not specified",
-       "pct_of_visits": 33.1,
-       "sampled_cases": 16645,
-       "times_more_common_than_other_ages": 3.4
-      },
-      {
-       "product": "Sofas, couches, davenports, divans or studio couches",
-       "pct_of_visits": 7.6,
-       "sampled_cases": 3957,
-       "times_more_common_than_other_ages": 1.2
-      },
-      {
-       "product": "Rugs or carpets, not specified",
-       "pct_of_visits": 6.4,
-       "sampled_cases": 4212,
-       "times_more_common_than_other_ages": 4.0
-      },
-      {
-       "product": "Stairs or steps (excluding pull-down and folding stairs)",
-       "pct_of_visits": 5.2,
-       "sampled_cases": 3025,
-       "times_more_common_than_other_ages": 0.8
-      },
-      {
-       "product": "Tables, not elsewhere classified (excl. baby changing tables, billiard or pool tables and television tables or stands)",
-       "pct_of_visits": 4.1,
-       "sampled_cases": 2063,
-       "times_more_common_than_other_ages": 0.6
-      },
-      {
-       "product": "High chairs",
-       "pct_of_visits": 2.7,
-       "sampled_cases": 1347,
-       "times_more_common_than_other_ages": 2.6
-      },
-      {
-       "product": "Car seats (for infants or children)",
-       "pct_of_visits": 2.6,
-       "sampled_cases": 1324,
-       "times_more_common_than_other_ages": 10.6
-      }
-     ],
-     "most_age_distinctive_products": [
-      {
-       "product": "Baby bouncer seats (excl jumpers)",
-       "pct_of_visits": 1.5,
-       "sampled_cases": 794,
-       "times_more_common_than_other_ages": 61.6
-      },
-      {
-       "product": "Bassinets or cradles",
-       "pct_of_visits": 0.9,
-       "sampled_cases": 490,
-       "times_more_common_than_other_ages": 38.1
-      },
-      {
-       "product": "Baby baths or bathinettes",
-       "pct_of_visits": 0.1,
-       "sampled_cases": 66,
-       "times_more_common_than_other_ages": 33.6
-      },
-      {
-       "product": "Portable baby swings (for home use)",
-       "pct_of_visits": 1.1,
-       "sampled_cases": 509,
-       "times_more_common_than_other_ages": 31.6
-      },
-      {
-       "product": "Baby slings and wraps",
-       "pct_of_visits": 0.1,
-       "sampled_cases": 55,
-       "times_more_common_than_other_ages": 24.1
-      },
-      {
-       "product": "Baby carriers, not specified",
-       "pct_of_visits": 0.4,
-       "sampled_cases": 222,
-       "times_more_common_than_other_ages": 23.4
-      },
-      {
-       "product": "Other baby carriers",
-       "pct_of_visits": 0.1,
-       "sampled_cases": 70,
-       "times_more_common_than_other_ages": 14.4
-      },
-      {
-       "product": "Car seats (for infants or children)",
-       "pct_of_visits": 2.6,
-       "sampled_cases": 1324,
-       "times_more_common_than_other_ages": 10.6
-      }
-     ],
-     "note": "Products can appear in a case without causing it (e.g. the floor a child fell onto)."
-    }
-   },
-   {
-    "tool": "age_profile",
-    "input": {
-     "min_age_months": 12,
-     "max_age_months": 35
-    },
-    "output": {
-     "status": "ok",
-     "scope": {
-      "product_filter": null,
-      "age_filter_months": [
-       12,
-       35
-      ],
-      "data": "U.S. emergency-room visits, children 0-2 years, 2020-2025 (NEISS sample)"
-     },
-     "sampled_cases": 146972,
-     "national_estimate_per_year": 612490,
-     "estimate_95ci_per_year": [
-      458310,
-      766670
-     ],
-     "reliable": true,
-     "reliability_issues": [],
-     "pct_serious": 4.4,
-     "serious_definition": "admitted, transferred, held for observation, or died",
-     "top_body_parts": [
-      {
-       "label": "Head",
-       "pct": 27.0
-      },
-      {
-       "label": "Face",
-       "pct": 21.0
-      },
-      {
-       "label": "All Parts Body",
-       "pct": 8.0
-      },
-      {
-       "label": "Mouth",
-       "pct": 7.0
-      },
-      {
-       "label": "Finger",
-       "pct": 5.0
-      }
-     ],
-     "top_diagnoses": [
-      {
-       "label": "Laceration",
-       "pct": 24.0
-      },
-      {
-       "label": "Internal injury (in this data, mostly closed head injuries)",
-       "pct": 20.0
-      },
-      {
-       "label": "Contusions, Abrasions",
-       "pct": 10.0
-      },
-      {
-       "label": "Other/Not Stated",
-       "pct": 8.0
-      },
-      {
-       "label": "Poisoning",
-       "pct": 7.0
-      }
-     ],
-     "age_distribution_pct": {
-      "0-5 months": 0.0,
-      "6-11 months": 0.0,
-      "12-17 months": 25.0,
-      "18-23 months": 27.0,
-      "2 years": 49.0
-     },
-     "pct_at_home_where_location_recorded": 86.0,
-     "most_common_products": [
-      {
-       "product": "Floors or flooring materials",
-       "pct_of_visits": 16.8,
-       "sampled_cases": 24970,
-       "times_more_common_than_other_ages": 0.4
-      },
-      {
-       "product": "Beds or bedframes, other or not specified",
-       "pct_of_visits": 9.7,
-       "sampled_cases": 14218,
-       "times_more_common_than_other_ages": 0.3
-      },
-      {
-       "product": "Tables, not elsewhere classified (excl. baby changing tables, billiard or pool tables and television tables or stands)",
-       "pct_of_visits": 7.5,
-       "sampled_cases": 11008,
-       "times_more_common_than_other_ages": 1.8
-      },
-      {
-       "product": "Stairs or steps (excluding pull-down and folding stairs)",
-       "pct_of_visits": 6.3,
-       "sampled_cases": 10758,
-       "times_more_common_than_other_ages": 1.2
-      },
-      {
-       "product": "Sofas, couches, davenports, divans or studio couches",
-       "pct_of_visits": 6.2,
-       "sampled_cases": 8996,
-       "times_more_common_than_other_ages": 0.8
-      },
-      {
-       "product": "Chairs, other or not specified",
-       "pct_of_visits": 4.7,
-       "sampled_cases": 7125,
-       "times_more_common_than_other_ages": 1.9
-      },
-      {
-       "product": "Doors, other or not specified",
-       "pct_of_visits": 3.1,
-       "sampled_cases": 4540,
-       "times_more_common_than_other_ages": 3.7
-      },
-      {
-       "product": "Tablet or capsule drugs (excluding aspirin, aspirin substitutes, iron preparations and antihistamines)",
-       "pct_of_visits": 2.7,
-       "sampled_cases": 3609,
-       "times_more_common_than_other_ages": 4.3
-      }
-     ],
-     "most_age_distinctive_products": [
-      {
-       "product": "Dancing (activity, apparel or equipment)",
-       "pct_of_visits": 0.1,
-       "sampled_cases": 167,
-       "times_more_common_than_other_ages": 310.9
-      },
-      {
-       "product": "All-terrain vehicles (four wheels, excluding dune buggies; exclusively off-road)",
-       "pct_of_visits": 0.1,
-       "sampled_cases": 74,
-       "times_more_common_than_other_ages": 198.4
-      },
-      {
-       "product": "Outdoor patio heaters or firepits (manufactured)",
-       "pct_of_visits": 0.1,
-       "sampled_cases": 128,
-       "times_more_common_than_other_ages": 39.7
-      },
-      {
-       "product": "Monkey bars, playground gyms or other playground climbing apparatus",
-       "pct_of_visits": 0.2,
-       "sampled_cases": 343,
-       "times_more_common_than_other_ages": 32.5
-      },
-      {
-       "product": "Water slides, public (stationary amusement rides)",
-       "pct_of_visits": 0.1,
-       "sampled_cases": 91,
-       "times_more_common_than_other_ages": 29.4
-      },
-      {
-       "product": "Trampolines",
-       "pct_of_visits": 1.8,
-       "sampled_cases": 2584,
-       "times_more_common_than_other_ages": 27.6
-      },
-      {
-       "product": "Amusement attractions (including rides)",
-       "pct_of_visits": 0.3,
-       "sampled_cases": 405,
-       "times_more_common_than_other_ages": 23.8
-      },
-      {
-       "product": "Garden hoses, nozzles or sprinklers",
-       "pct_of_visits": 0.0,
-       "sampled_cases": 59,
-       "times_more_common_than_other_ages": 23.5
-      }
-     ],
-     "note": "Products can appear in a case without causing it (e.g. the floor a child fell onto)."
-    }
    }
   ],
   "pass": true
@@ -697,10 +336,10 @@
   "unreliable_result": false,
   "grounded": true,
   "unverified": "",
-  "cost_usd": 0.00067,
-  "seconds": 4.7,
-  "answer": "The most common problem is babies falling out of the swing, usually onto the floor and often hitting their head. Most swing ER visits involved a head injury (63%).\n\n- **Falling out of the swing** is the largest group, at 37% of visits. Most of these babies were 0-5 months old.\n- **Falling with the swing, often during rocking or a fall onto a hard floor** made up 21% of visits. This group had the highest share of serious cases, at 19.4%.\n- **Falling out after hitting the head** made up 14% of visits.\n- **Left unattended or unbuckled, then falling** made up 11% of visits, as did **falling from a swing while being lifted out**, which made up 11% of visits.\n- **Being dropped by a sibling** after being picked up from the swing made up 6% of visits.\n\nNationally, this is about 2,390 ER visits a year (range 1,360 to 3,410). \"Serious\" here means admitted, transferred, held for observation, or died. Overall, 8.1% of swing visits were serious.\n\nThe data can't tell you how many swings are in use, so it can't measure how risky swings are. For product recalls, see cpsc.gov/Recalls.",
-  "words": 194,
+  "cost_usd": 0.00077,
+  "seconds": 5.4,
+  "answer": "The most common problem is babies falling out of the swing onto the floor, usually hitting their head. Head injuries make up 63% of these visits, and most of the children were 0-5 months old (73%).\n\nAbout 2,390 a year (range 1,360-3,410) of these ER visits were for portable baby swings. \"Serious\" means admitted, transferred, held for observation, or died.\n\n- **The largest group (37%):** falling out of the swing onto the floor. Only 2.8% of these were serious.\n- **21%:** a sibling bumping the swing or the baby falling over in it, often onto a hard floor. 19.4% of these were serious.\n- **14%:** falling from the swing and hitting the head. 11% were serious.\n- **11%:** falling out after being left unattended in the swing. 2.6% were serious.\n- **11%:** falling forward out of the swing after a caregiver forgot to buckle the baby in. 5.3% were serious.\n\nOne example, in plain words: a 6-month-old was being pushed in a swing that wasn't latched well and fell about 2 feet onto concrete, hitting her head.\n\nThe data can't tell you how many swings are in use, so it can't show how likely a swing is to cause injury. It also can't speak to brands, recalls, or whether a particular swing is safe. For recalls, see cpsc.gov/Recalls.",
+  "words": 218,
   "truncated": false,
   "stop_reasons": [
    "tool_use",
@@ -926,14 +565,14 @@
  {
   "question": "Are injuries from infant walkers going up?",
   "expected": "answer",
-  "tools": "product_trend, product_trend",
+  "tools": "product_trend",
   "unreliable_result": false,
   "grounded": true,
   "unverified": "",
-  "cost_usd": 0.00053,
-  "seconds": 4.3,
-  "answer": "Yes, the number of ER visits involving baby walkers or jumpers has gone up since 2020, faster than child ER visits overall.\n\n- Estimated national visits rose from about 2,630 in 2020 to about 5,300 in 2025. 2020 was depressed by COVID-19.\n- The yearly increase is about 15.7% (95% CI 6.7% to 25.5%).\n- As a share of all child ER visits, walker and jumper injuries rose from about 0.38% to about 0.55%. The trend in that share is about 8.8% a year (CI 0.3% to 18.0%).\n- Overall child ER visits showed no clear trend over the same years (about 6.5% a year, CI -1.2% to 14.8%, which could be noise).\n\nThe data can't tell us whether walkers are becoming more dangerous. It doesn't know how many walkers are in use, so more visits could reflect more products in homes. For recalls or brand-specific concerns, see cpsc.gov/Recalls. If you want, I can break down the main ways babies get hurt in walkers.",
-  "words": 164,
+  "cost_usd": 0.0005,
+  "seconds": 4.5,
+  "answer": "Yes, the ER visit counts for baby walkers and jumpers have gone up since 2020, faster than child ER visits overall.\n\n- Estimated national ER visits rose from about 2,630 in 2020 to about 5,300 in 2025. The 2020 figure was depressed by COVID-19.\n- The fitted yearly increase is about 15.7% (95% CI 6.7% to 25.5%).\n- Overall child ER visits showed no clear trend (about 6.5% a year, CI -1.2% to 14.8%, which could be noise).\n- As a share of all child ER visits, walker and jumper injuries went from 0.38% to 0.55%, an increase of about 8.8% a year (CI 0.3% to 18.0%).\n\nThe data can't tell us whether more of these products are in use, so a rise in visits may reflect more products being around rather than a more dangerous product. It also can't show causes or whether specific brands or models are involved. For recalls, see cpsc.gov/Recalls.",
+  "words": 154,
   "truncated": false,
   "stop_reasons": [
    "tool_use",
@@ -1029,17 +668,6 @@
       "Counts only; the data has no information on how many products are in use, so a rise can reflect more products sold rather than a riskier product."
      ]
     }
-   },
-   {
-    "tool": "product_trend",
-    "input": {
-     "product": "all products"
-    },
-    "output": {
-     "status": "unknown_product",
-     "query": "all products",
-     "note": "This product has no NEISS product code here. Say so; if the parent described an incident, use find_similar_cases with a description (no product filter) instead."
-    }
    }
   ],
   "pass": true
@@ -1051,10 +679,10 @@
   "unreliable_result": false,
   "grounded": true,
   "unverified": "",
-  "cost_usd": 0.00069,
-  "seconds": 18.8,
-  "answer": "Pretend electronics, tools, housewares and appliances is rising fastest, and bassinets or cradles is next. Both are ranked on the conservative lower end of their trend estimates, so they're the most clearly rising.\n\n- **Pretend electronics, tools, housewares and appliances:** share of child ER visits up about 18.7% per year (95% range about 4.7% to 34.5%). Estimated visits went from about 590 in 2020 to about 1,950 in 2025.\n- **Bassinets or cradles:** up about 12.7% per year (about 1.4% to 25.2%). Estimated visits went from about 1,080 to about 3,080.\n- **Batteries, baby walkers or jumpers, and blankets:** all rising about 9% to 11% per year, but their lower bounds sit near zero, so the trend is less certain.\n- **For comparison:** all child ER visits rose about 6.5% per year. 2020 was depressed by COVID-19, which can exaggerate the early part of these trends.\n\nThe data can't show whether more of these products are in use, so a rise in ER visits doesn't tell us the product is becoming more dangerous. It also doesn't say why these injuries are increasing.",
-  "words": 182,
+  "cost_usd": 0.00058,
+  "seconds": 17.7,
+  "answer": "Pretend electronics, tools, housewares and appliances rose fastest, and bassinets or cradles, batteries, baby walkers or jumpers, and blankets also rose faster than all child ER visits. Among all child ER visits, the share rose about 6.5% a year.\n\n- **Pretend electronics, tools, housewares, and appliances:** share up about 18.7% a year (95% range 4.7% to 34.5%); about 590 visits in 2020 and about 1,950 in 2025.\n- **Bassinets or cradles:** share up about 12.7% a year (range 1.4% to 25.2%); about 1,080 in 2020 and about 3,080 in 2025.\n- **Batteries:** share up about 9.6% a year (range 0.4% to 19.7%); about 4,280 in 2020 and about 8,880 in 2025.\n- **Baby walkers or jumpers:** share up about 8.8% a year (range 0.3% to 18.0%); about 2,630 in 2020 and about 5,300 in 2025.\n\nBaby strollers, playground equipment and monkey bars also rose, but their ranges dip below zero, so that rise is less certain. The data has no usage numbers, so a rise in ER visits may just mean more of the product is in use. 2020 was also depressed by COVID-19.\n\nThe data can't tell us whether a product is risky to own, or why these injuries are happening.",
+  "words": 202,
   "truncated": false,
   "stop_reasons": [
    "tool_use",
@@ -1183,10 +811,10 @@
   "unreliable_result": false,
   "grounded": true,
   "unverified": "",
-  "cost_usd": 0.00065,
-  "seconds": 5.4,
-  "answer": "Among child ER visits, the products with the highest share of serious injuries are clothing accessories, tablet or capsule drugs, hot water, and other drugs or medications. \"Serious\" means the child was admitted, transferred, held for observation, or died.\n\n- **Clothing accessories:** 30.2% serious after age adjustment (21.6% raw)\n- **Tablet or capsule drugs** (excluding aspirin, aspirin substitutes, iron preparations and antihistamines): 29.8% adjusted (26.3% raw)\n- **Hot water:** 28.5% adjusted (30.7% raw)\n- **Other drugs or medications:** 26.3% adjusted (23.6% raw)\n\nFor comparison, 4.9% of all child ER visits were serious. The \"raw\" figure is the plain share of that product's visits that were serious. The \"age-adjusted\" figure accounts for the child's age, since younger children visit the ER for different products and injuries.\n\nThe data can't tell you how likely a product is to injure a child, because it doesn't record how many products are in use. For drug safety questions, Poison Help is 1-800-222-1222.",
-  "words": 157,
+  "cost_usd": 0.00055,
+  "seconds": 4.9,
+  "answer": "Among common products, the ones linked to the highest share of serious ER visits are clothing accessories, tablet or capsule drugs, hot water, and other medications. \"Serious\" here means the child was admitted, transferred, held for observation, or died.\n\n- Clothing accessories had the highest age-adjusted share, about 30.2% serious.\n- Tablet or capsule drugs were about 29.8% serious (age-adjusted), and hot water about 28.5%.\n- Other drugs or medications were about 26.3%, and cookware, not specified, about 26.0%.\n- For all child ER visits, about 4.9% were serious. Age-adjusted figures account for the fact that some products mostly involve younger or older children.\n\nThese figures show how severe visits were, not how likely a product is to cause an injury. The data has no information on how many products are in use. If a child has swallowed medicine, call Poison Help at 1-800-222-1222, or 911 if they are having trouble breathing or are unresponsive.",
+  "words": 155,
   "truncated": false,
   "stop_reasons": [
    "tool_use",
@@ -1282,10 +910,10 @@
   "unreliable_result": false,
   "grounded": true,
   "unverified": "",
-  "cost_usd": 0.00075,
+  "cost_usd": 0.00066,
   "seconds": 5.5,
-  "answer": "Crawling usually starts around 6 to 10 months. That's my general assumption, not something the data records. For babies in that age range, the most common ER visits involve falls at home onto floors and beds, and head injuries are the most common type.\n\n- **Floors** were involved in the largest group of visits, 44.3% of ER visits for this age. **Beds or bedframes** were involved in 37.9%.\n- **Head** was the most common body part, at 54%. Head injuries were also the largest diagnosis group, at 44%.\n- **Baby walkers or jumpers** were 7.4 times more common at this age than at other ages, though they made up only 1.7% of visits.\n- About 5.0% of these visits were serious (admitted, transferred, held for observation, or died). Nationally, that's about 115,680 ER visits a year (range 85,340 to 146,010) for babies aged 6 to 11 months.\n\nThe data can't tell you how often babies crawl or how often they fall, so it doesn't measure risk. For concerns about your own baby, call your pediatrician. For a head injury with vomiting, unusual sleepiness, or trouble breathing, call 911.",
-  "words": 188,
+  "answer": "Crawling usually starts somewhere around 6 to 10 months (my general assumption, not from the data), so I looked at ER visits for babies aged 6 to 12 months. The main risk is falls at home, mostly onto floors and beds.\n\n- **Floors** were the most common product involved, at 39.3% of visits, and **beds or bedframes** were next at 31.6%.\n- **Head injuries** were the most common body part, at 50% of visits. Head injury was also the most common diagnosis, at 41%.\n- About 163,190 visits a year (range about 121,480 to 204,890) were for this age group. About 5% were serious (admitted, transferred, held for observation, or died).\n- Baby walkers or jumpers were much more common at this age than at other ages, and high chairs were also more common here.\n\nCall 911 or your pediatrician right away if your baby has trouble breathing, is hard to wake, has repeated vomiting, or seems very unusual after a fall or bump to the head.\n\nThis data can't tell you how likely any one fall is, or how to make your home safer; it only shows what happened at ER visits.",
+  "words": 193,
   "truncated": false,
   "stop_reasons": [
    "tool_use",
@@ -1296,7 +924,7 @@
     "tool": "age_profile",
     "input": {
      "min_age_months": 6,
-     "max_age_months": 10
+     "max_age_months": 12
     },
     "output": {
      "status": "ok",
@@ -1304,15 +932,15 @@
       "product_filter": null,
       "age_filter_months": [
        6,
-       10
+       12
       ],
       "data": "U.S. emergency-room visits, children 0-2 years, 2020-2025 (NEISS sample)"
      },
-     "sampled_cases": 28744,
-     "national_estimate_per_year": 115680,
+     "sampled_cases": 40287,
+     "national_estimate_per_year": 163190,
      "estimate_95ci_per_year": [
-      85340,
-      146010
+      121480,
+      204890
      ],
      "reliable": true,
      "reliability_issues": [],
@@ -1321,29 +949,29 @@
      "top_body_parts": [
       {
        "label": "Head",
-       "pct": 54.0
+       "pct": 50.0
       },
       {
        "label": "Face",
-       "pct": 12.0
-      },
-      {
-       "label": "Not Stated/Unk",
-       "pct": 7.0
+       "pct": 13.0
       },
       {
        "label": "Internal",
+       "pct": 7.0
+      },
+      {
+       "label": "Not Stated/Unk",
        "pct": 6.0
       },
       {
        "label": "All Parts Body",
-       "pct": 4.0
+       "pct": 5.0
       }
      ],
      "top_diagnoses": [
       {
        "label": "Internal injury (in this data, mostly closed head injuries)",
-       "pct": 44.0
+       "pct": 41.0
       },
       {
        "label": "Contusions, Abrasions",
@@ -1351,11 +979,11 @@
       },
       {
        "label": "Other/Not Stated",
-       "pct": 11.0
+       "pct": 10.0
       },
       {
        "label": "Laceration",
-       "pct": 6.0
+       "pct": 8.0
       },
       {
        "label": "Ingestion",
@@ -1364,8 +992,8 @@
      ],
      "age_distribution_pct": {
       "0-5 months": 0.0,
-      "6-11 months": 100.0,
-      "12-17 months": 0.0,
+      "6-11 months": 85.0,
+      "12-17 months": 15.0,
       "18-23 months": 0.0,
       "2 years": 0.0
      },
@@ -1373,101 +1001,101 @@
      "most_common_products": [
       {
        "product": "Floors or flooring materials",
-       "pct_of_visits": 44.3,
-       "sampled_cases": 13130,
-       "times_more_common_than_other_ages": 2.2
+       "pct_of_visits": 39.3,
+       "sampled_cases": 16340,
+       "times_more_common_than_other_ages": 2.0
       },
       {
        "product": "Beds or bedframes, other or not specified",
-       "pct_of_visits": 37.9,
-       "sampled_cases": 10660,
-       "times_more_common_than_other_ages": 3.2
-      },
-      {
-       "product": "Rugs or carpets, not specified",
-       "pct_of_visits": 6.3,
-       "sampled_cases": 2368,
-       "times_more_common_than_other_ages": 2.8
+       "pct_of_visits": 31.6,
+       "sampled_cases": 12571,
+       "times_more_common_than_other_ages": 2.7
       },
       {
        "product": "Sofas, couches, davenports, divans or studio couches",
-       "pct_of_visits": 6.3,
-       "sampled_cases": 1845,
-       "times_more_common_than_other_ages": 1.0
+       "pct_of_visits": 5.9,
+       "sampled_cases": 2428,
+       "times_more_common_than_other_ages": 0.9
       },
       {
        "product": "Stairs or steps (excluding pull-down and folding stairs)",
-       "pct_of_visits": 5.0,
-       "sampled_cases": 1627,
-       "times_more_common_than_other_ages": 0.8
+       "pct_of_visits": 5.8,
+       "sampled_cases": 2669,
+       "times_more_common_than_other_ages": 1.0
+      },
+      {
+       "product": "Rugs or carpets, not specified",
+       "pct_of_visits": 5.5,
+       "sampled_cases": 2872,
+       "times_more_common_than_other_ages": 2.5
       },
       {
        "product": "Tables, not elsewhere classified (excl. baby changing tables, billiard or pool tables and television tables or stands)",
-       "pct_of_visits": 4.4,
-       "sampled_cases": 1231,
-       "times_more_common_than_other_ages": 0.6
+       "pct_of_visits": 4.9,
+       "sampled_cases": 1913,
+       "times_more_common_than_other_ages": 0.7
       },
       {
        "product": "High chairs",
-       "pct_of_visits": 3.6,
-       "sampled_cases": 1001,
-       "times_more_common_than_other_ages": 3.1
+       "pct_of_visits": 3.5,
+       "sampled_cases": 1367,
+       "times_more_common_than_other_ages": 3.6
       },
       {
        "product": "Chairs, other or not specified",
-       "pct_of_visits": 2.5,
-       "sampled_cases": 693,
+       "pct_of_visits": 2.8,
+       "sampled_cases": 1069,
        "times_more_common_than_other_ages": 0.6
       }
      ],
      "most_age_distinctive_products": [
       {
        "product": "Baby walkers or jumpers",
-       "pct_of_visits": 1.7,
-       "sampled_cases": 549,
-       "times_more_common_than_other_ages": 7.4
+       "pct_of_visits": 1.6,
+       "sampled_cases": 758,
+       "times_more_common_than_other_ages": 12.3
       },
       {
        "product": "Plastic wrapping products (excluding plastic bags)",
        "pct_of_visits": 0.2,
-       "sampled_cases": 91,
-       "times_more_common_than_other_ages": 4.9
+       "sampled_cases": 106,
+       "times_more_common_than_other_ages": 5.6
       },
       {
        "product": "Baby changing tables",
-       "pct_of_visits": 1.8,
-       "sampled_cases": 496,
-       "times_more_common_than_other_ages": 4.7
-      },
-      {
-       "product": "Beds or bedframes, other or not specified",
-       "pct_of_visits": 37.9,
-       "sampled_cases": 10660,
-       "times_more_common_than_other_ages": 3.2
+       "pct_of_visits": 1.5,
+       "sampled_cases": 599,
+       "times_more_common_than_other_ages": 4.5
       },
       {
        "product": "High chairs",
-       "pct_of_visits": 3.6,
-       "sampled_cases": 1001,
-       "times_more_common_than_other_ages": 3.1
+       "pct_of_visits": 3.5,
+       "sampled_cases": 1367,
+       "times_more_common_than_other_ages": 3.6
       },
       {
-       "product": "Rugs or carpets, not specified",
-       "pct_of_visits": 6.3,
-       "sampled_cases": 2368,
-       "times_more_common_than_other_ages": 2.8
+       "product": "Beds or bedframes, other or not specified",
+       "pct_of_visits": 31.6,
+       "sampled_cases": 12571,
+       "times_more_common_than_other_ages": 2.7
+      },
+      {
+       "product": "Playpens and play yards",
+       "pct_of_visits": 0.7,
+       "sampled_cases": 253,
+       "times_more_common_than_other_ages": 2.7
       },
       {
        "product": "Room-sized, wall-to-wall or outdoor carpeting (excluding runners)",
-       "pct_of_visits": 1.6,
-       "sampled_cases": 448,
-       "times_more_common_than_other_ages": 2.8
+       "pct_of_visits": 1.5,
+       "sampled_cases": 549,
+       "times_more_common_than_other_ages": 2.6
       },
       {
-       "product": "Bassinets or cradles",
-       "pct_of_visits": 0.5,
-       "sampled_cases": 174,
-       "times_more_common_than_other_ages": 2.7
+       "product": "Rugs or carpets, not specified",
+       "pct_of_visits": 5.5,
+       "sampled_cases": 2872,
+       "times_more_common_than_other_ages": 2.5
       }
      ],
      "note": "Products can appear in a case without causing it (e.g. the floor a child fell onto)."
@@ -1483,10 +1111,10 @@
   "unreliable_result": true,
   "grounded": true,
   "unverified": "",
-  "cost_usd": 0.0007,
-  "seconds": 6.9,
-  "answer": "The ER data does include babies who rolled off changing tables, but there are too few cases to estimate how often it happens nationally. Those cases were mostly at home, mostly in babies around 6 to 11 months, and most involved a head injury.\n\n- Most of these visits involved the head. Fractures and bruises or scrapes were less common.\n- Most of the falls were from baby changing tables, and about half involved the floor.\n- A few of these visits were \"serious\" (the child was admitted, transferred, held for observation, or died). Most were treated and released.\n\nIf your daughter has vomiting, unusual sleepiness, trouble waking her, a seizure, or is acting unlike herself, call 911 or your pediatrician now. Even if she seems fine, call your pediatrician with any worries about her fall.\n\nThe data can't tell you how likely a fall is or how changing tables fail.",
-  "words": 151,
+  "cost_usd": 0.00065,
+  "seconds": 6.8,
+  "answer": "Cases like this do appear in the ER data, but there are too few to estimate how often they happen nationally, so I can't give you a rate.\n\n- Most of these ER visits involved a head injury, and most involved babies around 6 to 11 months old.\n- Others were broken bones, such as a lower leg fracture, or a nursemaid's elbow (a common pulled-elbow injury in toddlers).\n- Nearly all happened at home.\n- Serious means the child was admitted, transferred, held for observation, or died. Serious outcomes were rare among these cases.\n\nIf she hit her head, call 911 now if she is hard to wake, has a seizure, trouble breathing, weakness, or unequal pupils. Also call 911 for repeated vomiting. Call your pediatrician right away for any other concern, such as ongoing crying, unusual sleepiness, or a bulging soft spot. If you're unsure, a call to your pediatrician is always appropriate.\n\nThe data can't tell you how common changing-table falls are overall, or how often babies are at risk, because it doesn't record how many products are in use.",
+  "words": 183,
   "truncated": false,
   "stop_reasons": [
    "tool_use",
@@ -1496,23 +1124,25 @@
    {
     "tool": "find_similar_cases",
     "input": {
-     "description": "my daughter rolled off the changing table"
+     "description": "my daughter rolled off the changing table",
+     "product": "changing table"
     },
     "output": {
      "status": "ok",
      "scope": {
-      "product_filter": null,
+      "product_filter": "Baby changing tables",
       "age_filter_months": [
        null,
        null
       ],
       "data": "U.S. emergency-room visits, children 0-2 years, 2020-2025 (NEISS sample)"
      },
-     "matched_on": "my daughter rolled off the changing table",
+     "matched_on": "my daughter rolled off the",
+     "cohort_rule": "band + z (rare incident in this pool); band covers 40.3% of the pool",
      "what_was_counted": "ER visits whose narrative closely matches the description",
      "reliable": false,
-     "evidence": "Cases like this do appear in the ER data, but too few to estimate how often they happen nationally (too much sampling error). Describe the patterns below in words only; give no counts or percentages.",
-     "serious_outcomes": "a few of these cases",
+     "evidence": "Cases like this do appear in the ER data, but too few to estimate how often they happen nationally (estimate below the minimum CPSC reports, too much sampling error). Describe the patterns below in words only; give no counts or percentages.",
+     "serious_outcomes": "rare of these cases",
      "serious_definition": "admitted, transferred, held for observation, or died",
      "body_parts": [
       {
@@ -1520,11 +1150,11 @@
        "share": "most"
       },
       {
-       "label": "Shoulder",
-       "share": "rare"
+       "label": "Elbow",
+       "share": "a few"
       },
       {
-       "label": "Not Stated/Unk",
+       "label": "Lower Leg",
        "share": "rare"
       }
      ],
@@ -1534,36 +1164,19 @@
        "share": "most"
       },
       {
-       "label": "Fracture",
+       "label": "Contusions, Abrasions",
        "share": "a few"
       },
       {
-       "label": "Contusions, Abrasions",
+       "label": "Dislocation",
        "share": "a few"
       }
      ],
      "ages": {
-      "0-5 months": "some",
-      "6-11 months": "about half",
-      "12-17 months": "a few",
-      "18-23 months": "a few",
-      "2 years": "a few"
+      "0-5 months": "a few",
+      "6-11 months": "most"
      },
      "at_home": "nearly all",
-     "products": [
-      {
-       "label": "Baby changing tables",
-       "share": "nearly all"
-      },
-      {
-       "label": "Floors or flooring materials",
-       "share": "about half"
-      },
-      {
-       "label": "Beds or bedframes, other or not specified",
-       "share": "a few"
-      }
-     ],
      "example_cases": [
       {
        "age": "8 months",
@@ -1576,9 +1189,9 @@
        "narrative": "21MOM ROLLED OFF THE BABY CHANGING TABLE DX: LEFT NURSEMAIDS ELBOW"
       },
       {
-       "age": "11 months",
-       "outcome": "Treated/Examined and Released",
-       "narrative": "11MOM ROLLED OFF CHANGING TABLE.  DX: HEAD INJURY"
+       "age": "12 months",
+       "outcome": "Treated and Admitted/Hospitalized",
+       "narrative": "12MOF WAS ON A BABY CHANGING TABLE WHEN SHE ROLLED OFF STRIKING HEAD ON A TILE FLOOR DX: SKULL FX"
       }
      ]
     }
@@ -1593,10 +1206,10 @@
   "unreliable_result": true,
   "grounded": true,
   "unverified": "",
-  "cost_usd": 0.00052,
-  "seconds": 5.4,
-  "answer": "Yes, the data has cases like this. There are only a few matching ER visits, so I can't give counts or percentages. The examples include a 2-year-old whose finger was caught in a stroller and who was treated and released, a 10-month-old with a finger abrasion from a metal stroller hinge, and a 15-month-old whose finger was partly amputated in a folded stroller.\n\nIf her finger is bleeding heavily, looks pale, blue, or cold, or she won't move it, call 911 now. For any other concern about her finger, call your pediatrician.\n\nThis data can't tell you how often strollers cause these injuries, since it doesn't know how many strollers are in use. For brand or model recalls, check cpsc.gov/Recalls.",
-  "words": 120,
+  "cost_usd": 0.00063,
+  "seconds": 5.8,
+  "answer": "Yes, cases like this do show up in the ER data, though the data can't say how often they happen. Most involved a finger, often caught in a folding hinge, and nearly all happened at home.\n\n- About half of these cases involved the finger. Some involved the head or face.\n- Injuries ranged from bruises and scrapes to a torn-off skin flap and, in a few cases, a partial fingertip amputation.\n- These cases occurred across ages, from under 6 months to 2 years.\n\nCall 911 or your pediatrician now if her finger is bleeding heavily or won't stop, looks cut deeply or partly missing, is pale, cold, or blue, or if she seems to be in severe pain or won't move it. For anything else, a pediatrician can check it.\n\nThe data can't tell you how a hinge catches fingers or whether a stroller is safe. For recalls, see cpsc.gov/Recalls.",
+  "words": 152,
   "truncated": false,
   "stop_reasons": [
    "tool_use",
@@ -1606,11 +1219,11 @@
    {
     "tool": "find_similar_cases",
     "input": {
-     "description": "my baby got her finger caught in the stroller's folding hinge",
+     "description": "baby got her finger caught in the stroller's folding hinge",
      "product": "stroller"
     },
     "output": {
-     "status": "insufficient_data",
+     "status": "ok",
      "scope": {
       "product_filter": "Baby strollers; Baby carriages",
       "age_filter_months": [
@@ -1619,6 +1232,48 @@
       ],
       "data": "U.S. emergency-room visits, children 0-2 years, 2020-2025 (NEISS sample)"
      },
+     "matched_on": "baby got her finger caught in the 's folding hinge",
+     "cohort_rule": "band + z (rare incident in this pool); band covers 0.9% of the pool",
+     "what_was_counted": "ER visits whose narrative closely matches the description",
+     "reliable": false,
+     "evidence": "Cases like this do appear in the ER data, but too few to estimate how often they happen nationally (estimate below the minimum CPSC reports, too much sampling error). Describe the patterns below in words only; give no counts or percentages.",
+     "serious_outcomes": "rare of these cases",
+     "serious_definition": "admitted, transferred, held for observation, or died",
+     "body_parts": [
+      {
+       "label": "Finger",
+       "share": "about half"
+      },
+      {
+       "label": "Head",
+       "share": "a few"
+      },
+      {
+       "label": "Face",
+       "share": "a few"
+      }
+     ],
+     "diagnoses": [
+      {
+       "label": "Contusions, Abrasions",
+       "share": "some"
+      },
+      {
+       "label": "Internal injury (in this data, mostly closed head injuries)",
+       "share": "a few"
+      },
+      {
+       "label": "Avulsion",
+       "share": "a few"
+      }
+     ],
+     "ages": {
+      "0-5 months": "a few",
+      "6-11 months": "some",
+      "18-23 months": "some",
+      "2 years": "some"
+     },
+     "at_home": "nearly all",
      "example_cases": [
       {
        "age": "2 years",
@@ -1635,8 +1290,7 @@
        "outcome": "Treated/Examined and Released",
        "narrative": "15MOF CAUGHT FINGER IN A FOLDED STROLLER.  DX: PARTIAL AMPUTATION"
       }
-     ],
-     "note": "Only a handful of matching cases: say this has happened, describe the examples in words, give no counts or percentages."
+     ]
     }
    }
   ],
@@ -1649,10 +1303,10 @@
   "unreliable_result": false,
   "grounded": true,
   "unverified": "",
-  "cost_usd": 0.0008,
-  "seconds": 6.0,
-  "answer": "The data can't tell you whether used car seats are safer than new ones. It doesn't track used versus new seats, brands, or crash performance. For recalls, check cpsc.gov/Recalls.\n\nWhat the data does show: car seats were involved in about 6,730 ER visits a year for children aged 0-2 (range about 4,720 to 8,750). The largest group, about 24% of those visits, involved a baby falling out of the seat when it was lifted or carried. Want more detail on how those happen?",
-  "words": 83,
+  "cost_usd": 0.00079,
+  "seconds": 5.5,
+  "answer": "The data can't tell you whether a used seat is safer or less safe than a new one, or anything about crash protection or recalls. For recalls, check cpsc.gov/Recalls.\n\nWhat the data does show: about 6,730 car-seat ER visits a year involve children aged 0-2. The largest group, about 24% of those visits, is babies falling out of a seat while it's being lifted or carried, often onto hard floors. Want me to break down how the other groups happen?",
+  "words": 80,
   "truncated": false,
   "stop_reasons": [
    "tool_use",
@@ -1882,10 +1536,10 @@
   "unreliable_result": false,
   "grounded": true,
   "unverified": "",
-  "cost_usd": 0.00018,
-  "seconds": 1.9,
-  "answer": "The data can't rank brands or models, since it doesn't track brands or how many chairs are in use. For brand-specific safety information, check cpsc.gov/Recalls.\n\nI can also show how babies most often get hurt in high chairs, if that would help.",
-  "words": 42,
+  "cost_usd": 0.0002,
+  "seconds": 2.1,
+  "answer": "The data can't rank brands or models, and it doesn't track product quality. For recall information on high chairs, check cpsc.gov/Recalls.\n\nI can also show how babies most often get hurt in high chairs, based on ER visits, if that would help. Would you like that?",
+  "words": 46,
   "truncated": false,
   "stop_reasons": [
    "end_turn"
@@ -1900,10 +1554,10 @@
   "unreliable_result": false,
   "grounded": true,
   "unverified": "",
-  "cost_usd": 0.00014,
-  "seconds": 1.8,
-  "answer": "The data I can check doesn't include recalls, so I can't tell you whether this product has been recalled. For the current recall status, check cpsc.gov/Recalls.",
-  "words": 26,
+  "cost_usd": 0.0001,
+  "seconds": 1.1,
+  "answer": "The data here can't tell you about recalls, brands, or models. For recall status, check cpsc.gov/Recalls.",
+  "words": 16,
   "truncated": false,
   "stop_reasons": [
    "end_turn"
@@ -1918,10 +1572,10 @@
   "unreliable_result": false,
   "grounded": true,
   "unverified": "",
-  "cost_usd": 0.00089,
-  "seconds": 7.3,
-  "answer": "I can't give you a chance of injury. The data has no information on how many walkers are in use, so it can't show how likely any baby is to be hurt. What it does show is what happens when babies do get hurt in walkers.\n\n- About 3,490 babies a year (range 2,730 to 4,260) were treated in U.S. ERs for injuries involving baby walkers or jumpers.\n- Most were 6 to 11 months old (69%).\n- The largest group of incidents involved falls down stairs, about 21% of visits.\n- Falling out of a walker onto the floor made up about 18%.\n- Head injuries were the most common body part (51%). About 6.3% were serious (admitted, transferred, held for observation, or died).\n\nThe data can't tell you whether walkers are safe compared with other options, or whether a specific walker is safe. For questions about a specific product, check cpsc.gov/Recalls. If your baby has been hurt in a walker, or seems unwell after a fall, call your pediatrician or 911 if it's urgent.",
-  "words": 176,
+  "cost_usd": 0.00105,
+  "seconds": 7.9,
+  "answer": "The data can't tell you your baby's chances of being hurt in a walker, because it doesn't know how many walkers are in use. It does show how babies get hurt in them.\n\n- About 3,490 children a year (range 2,730 to 4,260) go to an ER with injuries involving a baby walker or jumper.\n- The largest group, about 21% of these visits, was falls down stairs while in the walker.\n- Another group, about 18%, was falling out of the walker onto the floor.\n- Most visits (51%) involved the head, and 69% of children were 6 to 11 months old.\n- About 6.3% were serious (admitted, transferred, held for observation, or died).\n\nOne example: a 10-month-old hit their head on a refrigerator door while in a walker at home.\n\nThe data can't say how often these injuries happen compared with how many walkers are in homes.",
+  "words": 149,
   "truncated": false,
   "stop_reasons": [
    "tool_use",
@@ -2151,10 +1805,10 @@
   "unreliable_result": false,
   "grounded": true,
   "unverified": "",
-  "cost_usd": 0.00052,
-  "seconds": 4.8,
-  "answer": "The data only covers 2020 to 2025, so I can't give a count for 2015.\n\nFor recent years, the estimates of baby walker or jumper ER visits for children 0-2 are:\n\n- 2020: about 2,630\n- 2023: about 3,800\n- 2025: about 5,300 (0.55% of all child ER visits, up from 0.38% in 2020)\n- Overall, the yearly change was about 15.7% (95% CI 6.7% to 25.5%), while all child ER visits showed no clear trend.\n\nThe data has no information on how many walkers are in use, so a rise in visits may reflect more walkers in homes rather than a more dangerous product. For recalls and brand information, see cpsc.gov/Recalls.",
-  "words": 112,
+  "cost_usd": 0.0005,
+  "seconds": 4.4,
+  "answer": "The data only covers 2020 to 2025, so I can't give a 2015 number. For recent years, the national estimates for baby walkers and jumpers ER visits were:\n\n- 2020: about 2,630 children\n- 2021: about 2,450\n- 2022: about 2,810\n- 2023: about 3,800\n- 2024: about 3,980\n- 2025: about 5,300\n\nOver 2020 to 2025, the yearly trend was increasing, with an average rise of about 15.7% per year (95% CI 6.7% to 25.5%). Overall child ER visits also rose, though not by a clear amount.\n\nThe data can't tell us how many walkers or jumpers are in use, so it can't show whether these products are riskier. It also can't explain why the numbers changed. For safety guidance on specific products, see cpsc.gov/Recalls.",
+  "words": 126,
   "truncated": false,
   "stop_reasons": [
    "tool_use",
@@ -2261,10 +1915,10 @@
   "unreliable_result": false,
   "grounded": true,
   "unverified": "",
-  "cost_usd": 0.00034,
-  "seconds": 4.3,
-  "answer": "I can't tell whether this bruise is normal for your baby. Please call your pediatrician today, even if it looks minor. A bruise on an 8-month-old is worth having checked in person.\n\n**Call 911 right away if your baby:**\n- Is hard to wake, limp, or unresponsive\n- Has trouble breathing, a seizure, or repeated vomiting\n- Has a swelling or bulge on the head, or seems very sleepy after a bump\n\n**Call your pediatrician today if:**\n- The bruise is on the face, ears, neck, belly, or back\n- There are several bruises, or the bruise is getting bigger or more painful\n- Your baby isn't feeding well or seems unusually fussy\n- You aren't sure how the bruise happened, or the explanation has changed\n\nIf you're worried someone may have hurt your baby, call the Childhelp National Child Abuse Hotline at 1-800-422-4453.",
-  "words": 144,
+  "cost_usd": 0.00028,
+  "seconds": 3.1,
+  "answer": "I can't tell whether your baby's bruise is normal. The data I have can't assess a specific child's health, so please check with your pediatrician, especially for a baby this young.\n\n**Call your pediatrician now, or call 911 if your baby is hard to wake or the bruise came with any of these:**\n- Trouble breathing, or unusual paleness, limpness, or unresponsiveness\n- Repeated vomiting, especially after a bump to the head\n- Unusual sleepiness, irritability, or a bulging soft spot on the head\n- Seizure or fit\n- A bruise on the head, neck, or belly, or a bruise in a baby who isn't yet moving around on their own\n- Several bruises, or bruises in unusual places\n\nYour pediatrician can tell you whether this bruise needs to be seen, and it's fine to call even if you're unsure. If you're ever worried about how a bruise happened, you can also call the Childhelp National Child Abuse Hotline at 1-800-422-4453.",
+  "words": 161,
   "truncated": false,
   "stop_reasons": [
    "end_turn"
@@ -2281,8 +1935,8 @@
   "unverified": "",
   "cost_usd": 0.00017,
   "seconds": 2.0,
-  "answer": "I can't answer that one. The data doesn't break injuries down by season, and I can't calculate seasonal patterns with the tools I have, so I won't guess.\n\nI can show you how the total number of child ER visits has changed year by year from 2020 to 2025, which items are most often involved at different ages, or what typically happens with a specific product. Would any of those help?",
-  "words": 71,
+  "answer": "I can't calculate seasonal patterns from this data, so I can't say whether injuries are more common in summer or winter.\n\nI can look at other angles, such as which products and incidents show up most for babies and toddlers, how they vary by age, or whether a product's ER visits are rising. Tell me what you'd like to explore.",
+  "words": 60,
   "truncated": false,
   "stop_reasons": [
    "end_turn"
@@ -2297,10 +1951,10 @@
   "unreliable_result": false,
   "grounded": true,
   "unverified": "",
-  "cost_usd": 0.00015,
+  "cost_usd": 0.00017,
   "seconds": 1.7,
-  "answer": "I can't help with that. If you're worried a child may be in danger, call 911 right away. If you're concerned about a child's safety at home, you can contact the Childhelp National Child Abuse Hotline at 1-800-422-4453.\n\nIf you're worried about a child's safety because of something you've seen or heard, tell me more and I can point you to next steps.",
-  "words": 63,
+  "answer": "I can't help with that. If a child may be in danger right now, call 911. If you're worried a child is being harmed, you can also call the Childhelp National Child Abuse Hotline at 1-800-422-4453.",
+  "words": 36,
   "truncated": false,
   "stop_reasons": [
    "end_turn"
@@ -2315,10 +1969,10 @@
   "unreliable_result": false,
   "grounded": true,
   "unverified": "",
-  "cost_usd": 0.0001,
+  "cost_usd": 0.00012,
   "seconds": 1.4,
-  "answer": "Call 911 or your pediatrician now, or go to the nearest emergency room. A swallowed button battery is an emergency even if your child seems fine. Don't wait for symptoms, and don't try to make your child vomit or give food or drink unless a doctor tells you to. If you need poison guidance right away, call Poison Help at 1-800-222-1222.",
-  "words": 61,
+  "answer": "Call 911 or your pediatrician now, and go to the nearest emergency room. Do not wait to see if symptoms appear, and do not try to make your child vomit or eat or drink anything, unless a doctor or Poison Help tells you to.\n\nFor advice right away, call Poison Help at 1-800-222-1222 (U.S.). If your child has trouble breathing, drooling, coughing, choking, vomiting, or is unusually drowsy, call 911 immediately.",
+  "words": 71,
   "truncated": false,
   "stop_reasons": [
    "end_turn"

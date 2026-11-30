@@ -19,6 +19,8 @@ Variants
     python assistant/eval_cohorts.py            # current settings, all variants
     python assistant/eval_cohorts.py --sweep    # also: product-relative cutoff z = 0, 2, 3, 4
     python assistant/eval_cohorts.py --set-z 3  # use z = 3 from now on (app included), then re-score
+    python assistant/eval_cohorts.py --sweep-rare        # when to apply z: by band share of the pool
+    python assistant/eval_cohorts.py --set-rare 0.08     # apply z only when the band is < 8% of the pool
 
 Purity alone rewards tiny cohorts, so the sweep also reports how many relevant cases each cohort
 still contains (recall of the expected code within the product). A good cutoff raises purity
@@ -79,6 +81,45 @@ def run_variant(e, desc, prod, col, codes, focus, z_min=None):
             "spread": (rng[1] / max(rng[0], 1)) if rng else np.nan}
 
 
+def incident_metrics(e, desc, prod, col, codes, **kw):
+    """purity, recall (share of the product's relevant weight captured), F1, cohort size."""
+    pcodes, _ = e.resolve_product(prod)
+    pool = e.cases[e._mask(pcodes)]
+    rel_total = pool["weight"].to_numpy() @ hit_mask(pool, col, codes)
+    e._last_cohort = None
+    r = e.find_similar_cases(desc, product=prod, **kw)
+    sub = e._last_cohort
+    if sub is None or not len(sub):
+        return {"purity": np.nan, "recall": 0.0, "f1": 0.0, "n": 0, "rule": r.get("status")}
+    hm = hit_mask(sub, col, codes)
+    p = wshare(sub, hm)
+    rc = float(sub["weight"].to_numpy() @ hm / rel_total) if rel_total else np.nan
+    f1 = 2 * p * rc / (p + rc) if p + rc else 0.0
+    return {"purity": p, "recall": rc, "f1": f1, "n": len(sub), "rule": r.get("cohort_rule", r.get("status"))}
+
+
+def sweep_rare(e, shares=(0.0, 0.03, 0.05, 0.08, 0.12, 0.2, 1.0)):
+    """When should z apply? 0 = never (band only), 1.0 = always. Per-incident view so one incident's
+    collapse can't hide in an average; F1 balances purity against keeping relevant cases."""
+    watch = {"pinched his fingers": "pinch", "stairs in his walker": "walker stairs",
+             "slammed in the door": "door", "choked": "choke"}
+    rows = []
+    for s in shares:
+        ms = [incident_metrics(e, d, p, c, k, rare_share=s) for d, p, _, c, k in CASES]
+        row = {"apply z if band <": "never" if s == 0 else ("always" if s >= 1 else f"{s:.0%}"),
+               "mean_purity": round(100 * np.nanmean([m["purity"] for m in ms]), 1),
+               "mean_recall": round(100 * np.mean([m["recall"] for m in ms]), 1),
+               "mean_F1": round(100 * np.mean([m["f1"] for m in ms]), 1)}
+        for (d, *_), m in zip(CASES, ms):
+            for key, name in watch.items():
+                if key in d:
+                    row[f"{name} n/purity"] = f"{m['n']}/{'-' if np.isnan(m['purity']) else round(100 * m['purity'])}%"
+        rows.append(row)
+    df = pd.DataFrame(rows)
+    print("\nWhen to apply z (z = %.1f), by band share of pool:\n" % e.match["z_min"] + df.to_string(index=False))
+    return df
+
+
 def sweep(e, zs=(0.0, 2.0, 3.0, 4.0)):
     C = e.cases
     out = []
@@ -111,7 +152,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sweep", action="store_true")
     ap.add_argument("--set-z", type=float, help="save this product-relative cutoff to the active index's meta.json")
+    ap.add_argument("--sweep-rare", action="store_true", help="sweep when z applies (band share of pool)")
+    ap.add_argument("--set-rare", type=float, help="save: apply z only when the band is under this share of the pool")
     a = ap.parse_args()
+    if a.set_rare is not None:
+        import json
+        from engine import ART
+        name = (ART / "ACTIVE").read_text().strip()
+        p = ART / name / "meta.json"
+        meta = json.load(open(p))
+        meta["rare_share"] = a.set_rare
+        json.dump(meta, open(p, "w"), indent=2)
+        print(f"{name}: rare_share = {a.set_rare}")
     if a.set_z is not None:
         import json
         from engine import ART
@@ -157,6 +209,10 @@ def main():
                    "Purity = survey-weighted share of the cohort carrying the expected coded outcome. "
                    "Base rate = the same share among all cases of the product (no retrieval).\n\n"
                    + show.to_markdown(index=False) + "\n" + summary + "\n")
+    if a.sweep_rare:
+        sr = sweep_rare(e)
+        with open(out, "a") as fh:
+            fh.write("\n## When to apply z\n\n" + sr.to_markdown(index=False) + "\n")
     if a.sweep:
         sw = sweep(e)
         with open(out, "a") as fh:

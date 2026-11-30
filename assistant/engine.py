@@ -42,6 +42,10 @@ SERIOUS = (2, 4, 5, 8)  # transferred, admitted, held for observation, died
 # of the best match; if even the best match is below `floor`, there is no close match.
 
 Z_MIN = 0.0  # product-relative cutoff (std devs above the pool mean); set from eval_cohorts.py --sweep
+# z only applies to RARE incidents: when the band cohort is under this share of its pool. z always keeps a
+# tail of the pool, so for a typical incident (stairs = ~38% of walker cases) it would throw away most of
+# the genuinely relevant cases and bias the national count down. Set from eval_cohorts.py --sweep-rare.
+RARE_SHARE = 1.0  # 1.0 = always apply z (previous behaviour)
 
 AGE_BANDS = ["0-5 months", "6-11 months", "12-17 months", "18-23 months", "2 years"]
 
@@ -98,7 +102,8 @@ class Engine:
         ids = np.load(d / "case_ids.npy")
         assert (ids == self.cases["case_id"].astype(str).to_numpy()).all(), "index out of sync with DB"
         self.V = np.load(d / "vectors.npy").astype(np.float32) / 127.0
-        self.match = {"delta": meta["delta"], "floor": meta["floor"], "z_min": meta.get("z_min", Z_MIN)}
+        self.match = {"delta": meta["delta"], "floor": meta["floor"], "z_min": meta.get("z_min", Z_MIN),
+                      "rare_share": meta.get("rare_share", RARE_SHARE)}
         self._embedder = None
 
         # survey design: every PSU in each stratum (needed for zero-count PSUs in variance)
@@ -324,7 +329,8 @@ class Engine:
     # ================= TOOLS =================
     def find_similar_cases(self, description: str, product: str | None = None,
                            min_age_months: int | None = None, max_age_months: int | None = None,
-                           focus: bool = True, z_min: float | None = None) -> dict:
+                           focus: bool = True, z_min: float | None = None,
+                           rare_share: float | None = None) -> dict:
         codes, label = self.resolve_product(product)
         if product and not codes:
             label = f"'{product}' not recognized as a NEISS product; searched all cases by description"
@@ -352,13 +358,18 @@ class Engine:
         # hundreds of generic cases for a rare incident. Also require a case to stand out from the pool's
         # own similarity distribution by z_min standard deviations.
         z_min = self.match.get("z_min", Z_MIN) if z_min is None else z_min
+        rare_share = self.match.get("rare_share", RARE_SHARE) if rare_share is None else rare_share
         z = (sims - sims.mean()) / max(float(sims.std()), 1e-6)
+        d = self.match["delta"]
+        band_share = float((sims >= top1 - d).mean())
+        use_z = z_min > 0 and band_share < rare_share  # rare incident within the pool -> sharpen with z
 
         def cohort(delta):
-            keep = order[(sims[order] >= top1 - delta) & (z[order] >= z_min)]
-            return self.cases.iloc[idx[keep]]
+            ok = sims[order] >= top1 - delta
+            if use_z:
+                ok &= z[order] >= z_min
+            return self.cases.iloc[idx[order[ok]]]
 
-        d = self.match["delta"]
         sub = cohort(d)
         self._last_cohort = sub  # for eval_cohorts.py
         if len(sub) < 20:
@@ -368,6 +379,8 @@ class Engine:
         strict, loose = cohort(d / 2), cohort(d * 1.5)
         desc = self.describe(sub, show_products=not codes)
         out = {"status": "ok", "scope": scope, "matched_on": focused,
+               "cohort_rule": ("band + z (rare incident in this pool)" if use_z else "band only")
+               + f"; band covers {band_share:.1%} of the pool",
                "what_was_counted": "ER visits whose narrative closely matches the description", **desc}
         if desc["reliable"]:
             out["estimate_range_by_match_strictness"] = [

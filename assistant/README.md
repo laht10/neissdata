@@ -155,6 +155,18 @@ finger/hand injuries, mostly high-chair falls (52% head injuries; estimate anywh
   pinched fingers (67% vs 43%), because z already cancels the shared product words. Shortened text is
   kept because at equal purity it keeps more relevant cases (pinch 32 vs 17, car-seat arm injury 57
   vs 36), and bigger cohorts clear CPSC's reliability bar more often.
+- **z undercounts typical incidents.** z always keeps the *tail* of the pool's distribution, so when an
+  incident is typical for its product it throws away genuinely relevant cases and pushes the national
+  count down. Walker stairs: 105 → 19 cases (stairs are ~38% of walker cases); door finger slams:
+  331 → 145. Most visibly, "rolled off the changing table" covers ~40% of changing-table cases, yet
+  with z it can come back as "too few to estimate". The averages above hide this; the per-incident
+  view shows it.
+- **An adaptive fix was tried and left off.** Applying z only when the band covers a small share of
+  the pool (a rare incident) helped at an 8% threshold, but was fragile: pinch's band share moves
+  between ~6% and ~8.4% depending on how the model words the search, so it flipped across the line
+  between runs. A 20% threshold would separate pinch (~6–8%) from the changing table (~40%) with
+  margin, and matched always-z on all 15 eval incidents, but wasn't validated end to end, so z is
+  applied to every incident for now (`rare_share = 1.0`; the switch is in `engine.py`).
 - **Weak spots:** choking in a high chair (10%), slipping under bath water (14%) and hot food on a
   tray (27%) remain low: rare mechanisms inside products dominated by falls. Keyword search is
   precise on these but finds few cases (e.g. "chok" finds 9).
@@ -248,7 +260,11 @@ saved tool outputs. Reading the answers, not the metrics, found the bugs that ma
 - answers cut off mid-word, one empty, in the app too: `max_tokens` was too low, and when the tool
   loop ran out of rounds it returned the pre-tool text. Fixed: higher limit, a final no-tools round,
   `stop_reason` recorded, truncation flagged;
-- a latent pandas bug (positional fallback in a product-code lookup).
+- a latent pandas bug (positional fallback in a product-code lookup);
+- an ambiguous prompt rule ("a specific child's health **or injury**: call no tools") that sometimes
+  swallowed incident questions like the stroller hinge, and passed or failed by chance between runs.
+  Narrowed to a child's *condition* ("is she okay?"), with incident questions explicitly routed to the
+  incident tool.
 
 ## Findings from the supporting tools
 
@@ -260,8 +276,7 @@ saved tool outputs. Reading the answers, not the metrics, found the bugs that ma
   drugs, hot water (28–30%).
 - **Walker visits are genuinely rising:** about +16%/yr (95% CI +7 to +26%) vs no clear trend in all
   child ER visits; as a share of all visits, about +9%/yr.
-- **Bassinet incidents aren't all falls:** one pattern (~19% of visits, mostly under 6 months) has
-  ~22% serious outcomes vs ~5% for falls.
+- **Unattended bassinet falls are the serious ones:** all bassinet patterns are falls, but the one where a baby was left alone (~19% of visits, 83% under 6 months: "went upstairs to take a shower") was 21.7% serious, vs 3–8% for the other fall patterns.
 
 ## Cost
 
@@ -277,7 +292,7 @@ saved tool outputs. Reading the answers, not the metrics, found the bugs that ma
 |---|---|---|
 | Fixed, tested tools instead of letting the LLM write SQL | It can't forget the survey weights, invent a column, or skip the reliability check; and turns stay cheap | The agent can't answer arbitrary analytics; e.g. seasonality is declined, not computed |
 | Small local embedding model (bge-small), no fine-tuning | Free, fast, private; measured tied with alternatives | Weaker on rare mechanisms inside a product (choking 10%) |
-| Cohort cutoff z = 2, chosen by sweep | Best purity gain without losing relevant cases or emptying cohorts | Chosen on the same 15 incidents it's scored on, so 71% purity is a bit optimistic |
+| Cohort cutoff z = 2, chosen by sweep, applied to every incident | Best purity gain on rare incidents; applying it always is stable across runs | Undercounts typical incidents (walker stairs, door slams, rolling off a changing table); chosen on the same 15 incidents it's scored on, so 71% purity is a bit optimistic |
 | Words only (no numbers) when a cohort fails CPSC's reliability rules | Raw sample counts and small-sample percentages mislead parents | Parents see "too few cases to estimate" more often |
 | Haiku 5.5 as the agent | ~$0.0006 per question; a free public service has to be cheap | Some run-to-run variation in how it words the search; temperature 0 isn't accepted for this model by the current SDK |
 | k-means with k = min(6, cases ÷ 60) in `product_profile`; Claude names each pattern from its 3 most central narratives | Simple and fast; enough patterns to be useful, few enough to read | k is a heuristic, not tuned (no silhouette or label check), and patterns can split one mechanism in two (walkers showed two stair-fall groups) |
@@ -285,8 +300,10 @@ saved tool outputs. Reading the answers, not the metrics, found the bugs that ma
 
 ## Next steps (not done)
 
-1. **Tune z on held-out incidents** (as `calibrate.py` already does for the match floor), and grow
-   the 15-incident cohort eval.
+1. **Make the cohort rule adaptive.** Validate the 20% band-share threshold end to end, or replace
+   the band + z rules with a data-driven break in each question's sorted similarity scores, so
+   cohort size follows how common the incident is. Tune on held-out incidents, and judge per
+   incident, not on averages.
 2. **Hybrid retrieval** (BM25 + embeddings): keyword search is precise on exact clinical terms
    ("choke", "detergent") where embeddings are weakest.
 3. **Fine-tune the embedder** on the coded fields (same product + body part + diagnosis = positive
