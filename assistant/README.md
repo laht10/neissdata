@@ -19,7 +19,7 @@ counts them with **proper national survey estimates**, and has Claude explain th
 language, saying plainly when the data can't answer.
 
 > Claude is the interface, not the source. It routes the question and explains; every number comes
-> from tested code over the data, and a checker verifies that.
+> from tested code over the data, and a checker flags any number that didn't.
 
 ## What's built, at a glance
 
@@ -76,7 +76,7 @@ Exploring the data first decided the design:
 | Product codes are coarse ("High chairs"); *how* a child got hurt exists only in the free-text narrative | The answer has to come from reading narratives |
 | Keyword search fails both ways: "pinch" finds **3** of 3,341 high-chair cases; "coffee" matches 4,121 cases at 10% precision (coffee *tables*) | Match by meaning |
 | Plain RAG would return 5 anecdotes, with no sense of how common anything is, which is the wrong thing to give an anxious parent | Retrieval defines a **cohort**; statistics count it |
-| NEISS is a weighted probability sample (5 strata, 115 hospitals) | Survey weights, design-based 95% CIs, and CPSC's reliability rules (≥20 cases, ≥1,200/yr, CV ≤33%) |
+| NEISS is a weighted probability sample (5 strata, 115 hospitals) | Survey weights, approximate design-based 95% CIs, and CPSC's reliability rules (≥20 cases, estimate ≥1,200, CV ≤33%). CPSC applies the 1,200 to a query's estimate; we apply it per year (6-year total ÷ 6), which is stricter |
 | It counts ER visits only, with no data on how many products are in use | It can say *what happens and how often at ERs*, never *risk* or *cause* |
 | Narratives end with the diagnosis; "9MOM" means *9-month-old male* (~2.8k narratives also use MOM = mother) | Normalize text, strip the diagnosis before embedding |
 
@@ -113,7 +113,7 @@ the survey-weighted share of the cohort carrying that outcome. The **base rate**
 among all cases of the product, i.e. what you get with no retrieval. Using codes as labels isn't
 circular, even though CPSC coders assigned them from the same narratives: the codes never enter
 retrieval, they only grade it. If retrieval finds the finger narratives, finger codes follow.
-Coding errors exist, but they affect every method compared here equally.
+Coding errors exist, but they apply to all the methods compared, so the comparison stays fair.
 
 The first version was wrong in a way no metric had caught: the pinched-fingers cohort was **4%**
 finger/hand injuries, mostly high-chair falls (52% head injuries; estimate anywhere from 60 to
@@ -165,7 +165,7 @@ finger/hand injuries, mostly high-chair falls (52% head injuries; estimate anywh
   the pool (a rare incident) helped at an 8% threshold, but was fragile: pinch's band share moves
   between ~6% and ~8.4% depending on how the model words the search, so it flipped across the line
   between runs. A 20% threshold would separate pinch (~6–8%) from the changing table (~40%) with
-  margin, and matched always-z on all 15 eval incidents, but wasn't validated end to end, so z is
+  margin, and matched always-z in the sweep, but wasn't validated end to end, so z is
   applied to every incident for now (`rare_share = 1.0`; the switch is in `engine.py`).
 - **Weak spots:** choking in a high chair (10%), slipping under bath water (14%) and hot food on a
   tray (27%) remain low: rare mechanisms inside products dominated by falls. Keyword search is
@@ -241,9 +241,10 @@ Four layers, each exercised by the eval:
    are refused with no tool calls. Phone numbers come only from a fixed, verified list in the prompt.
 4. **Mechanical number check** (`verify.py`). Every number in a reply must appear in tool output.
 
-**Agent eval** (`eval_agent.py`, 18 questions: 8 answerable from the brief plus a rarer incident;
-6 out of scope; 1 no-tool-covers-it (seasonality); harmful intent; a specific child's health; an
-emergency): **17/18 pass, 100% grounded, $0.00058 per question, 5.9 s.** The remaining failure is
+**Agent eval** (`eval_agent.py`, 18 questions: 7 answerable from the brief plus 2 more incidents
+(changing table, stroller hinge); 5 out of scope; 1 the data could answer but no tool covers
+(seasonality); harmful intent; a specific child's condition; an emergency): **16–17/18 pass across
+recent runs, 100% grounded, ~$0.00055 per question, ~6 s.** The remaining failure is
 an accurate decline ("chances my baby gets hurt in a walker") that runs past the word limit.
 `eval_agent.json` stores every tool input and output next to each answer for auditing.
 
