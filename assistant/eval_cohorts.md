@@ -23,3 +23,24 @@ Purity = survey-weighted share of the cohort carrying the expected coded outcome
 | he drank laundry detergent                              | -          |          10 |               86 |         206 |            nan   |                86 |          206 |               37 |         884 |
 
 mean purity: focused 71% | full text 71% | keyword 83% | base rate 11% (median lift, focused: 20.5x)
+
+## When to apply z
+
+| apply z if band <   |   mean_purity |   mean_recall |   mean_F1 | pinch n/purity   | door n/purity   | choke n/purity   | walker stairs n/purity   |
+|:--------------------|--------------:|--------------:|----------:|:-----------------|:----------------|:-----------------|:-------------------------|
+| never               |          66.2 |          38.6 |      33.5 | 204/9%           | 331/100%        | 148/8%           | 105/97%                  |
+| 3%                  |          66.2 |          38.6 |      33.5 | 204/9%           | 331/100%        | 148/8%           | 105/97%                  |
+| 5%                  |          67   |          37.4 |      33.1 | 204/9%           | 331/100%        | 121/10%          | 105/97%                  |
+| 8%                  |          70.8 |          35.4 |      34.5 | 32/43%           | 145/100%        | 121/10%          | 105/97%                  |
+| 12%                 |          71   |          34.4 |      32.8 | 32/43%           | 145/100%        | 121/10%          | 19/100%                  |
+| 20%                 |          71   |          34.4 |      32.8 | 32/43%           | 145/100%        | 121/10%          | 19/100%                  |
+| always              |          71   |          34.4 |      32.8 | 32/43%           | 145/100%        | 121/10%          | 19/100%                  |
+
+## Product-relative cutoff sweep
+
+|   z_min |   mean_purity |   worst_purity |   mean_recall_of_relevant |   median_cohort_n |   empty_cohorts |   pinch_purity |   pinch_n |
+|--------:|--------------:|---------------:|--------------------------:|------------------:|----------------:|---------------:|----------:|
+|       0 |          66.2 |            8.4 |                      38.6 |               112 |               0 |            9.4 |       204 |
+|       2 |          71   |            9.8 |                      34.4 |                55 |               0 |           43.5 |        32 |
+|       3 |          85.3 |           26.5 |                      20.2 |                 7 |               1 |          100   |         5 |
+|       4 |          97.7 |           85   |                      10.9 |                 3 |               5 |          nan   |         0 |
