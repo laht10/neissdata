@@ -174,13 +174,6 @@ finger/hand injuries, mostly high-chair falls (52% head injuries; estimate anywh
 
 ### Choosing the embedding model (measured, not assumed)
 
-I first tried the obvious supervised route (`baseline_classifier.py`): a TF-IDF + linear classifier
-trained on the existing product codes (no new labels). It reached 87% top-1 (94% top-3) across 180 products on held-out ER
-narratives, but broke on how parents write. "Infant walkers", "baby swings" and "cradles" got no
-confident prediction, because it learned ER shorthand ("11MOF FELL FROM WALKER"), not parent
-language. And it could only predict codes the data already has, not *what happened*. Pretrained
-sentence embeddings handle that paraphrase gap, so they became the core.
-
 The task is symmetric similarity between two short texts (parent sentence vs ~115-character ER
 narrative), which rules out long-document retrieval models and clinical BERTs (not sentence
 embedders). Three small, free, local models were compared on 12 queries scored with
@@ -292,6 +285,7 @@ saved tool outputs. Reading the answers, not the metrics, found the bugs that ma
 | Decision | Why | What it costs |
 |---|---|---|
 | Fixed, tested tools instead of letting the LLM write SQL | It can't forget the survey weights, invent a column, or skip the reliability check; and turns stay cheap | The agent can't answer arbitrary analytics; e.g. seasonality is declined, not computed |
+| Claude fills the tool inputs (e.g. `product="high chair"`) instead of a cheap classifier | Tested the cheaper option (`baseline_classifier.py`): a TF-IDF classifier trained on the existing product codes, mapping question text → product. 87% on held-out ER narratives, but that's nearly circular (coders assigned codes from the same text, which usually names the product), and it failed on parent phrasing ("infant walkers", "baby swings": 0.01 confidence). It could also only supply the product, not what happened | One LLM call per question for routing (~$0.0006 per question in total) |
 | Small local embedding model (bge-small), no fine-tuning | Free, fast, private; measured tied with alternatives | Weaker on rare mechanisms inside a product (choking 10%) |
 | Cohort cutoff z = 2, chosen by sweep, applied to every incident | Best purity gain on rare incidents; applying it always is stable across runs | Undercounts typical incidents (walker stairs, door slams, rolling off a changing table); chosen on the same 15 incidents it's scored on, so 71% purity is a bit optimistic |
 | Words only (no numbers) when a cohort fails CPSC's reliability rules | Raw sample counts and small-sample percentages mislead parents | Parents see "too few cases to estimate" more often |
@@ -330,5 +324,5 @@ saved tool outputs. Reading the answers, not the metrics, found the bugs that ma
 | `app.py` | Streamlit chat UI |
 | `eval_cohorts.py` | headline-question eval: cohort purity, variants, z sweep |
 | `eval_retrieval.py` | embedding model comparison vs keyword |
-| `baseline_classifier.py` | the supervised TF-IDF baseline tried first (reproduces the 87% / parent-phrasing results) |
+| `baseline_classifier.py` | the rejected alternative to LLM routing: TF-IDF classifier, question text → product code (reproduces the 87% / parent-phrasing results) |
 | `eval_agent.py` | end-to-end answers, grounding, declines, safety; `--mode` for unreliable-result display |
